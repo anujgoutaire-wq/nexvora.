@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NEXVORA AI – Grow with Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-void:#020409;
+  --bg-deep:#070d1a;
+  --bg-card:#0d1628;
+  --bg-card2:#111d35;
+  --neon-purple:#a855f7;
+  --neon-blue:#3b82f6;
+  --neon-cyan:#06b6d4;
+  --neon-pink:#ec4899;
+  --text-primary:#f0f4ff;
+  --text-secondary:#8b9fc5;
+  --text-muted:#4a5f8a;
+  --border-glow:rgba(168,85,247,0.25);
+  --border-subtle:rgba(59,130,246,0.15);
+  --glow-purple:0 0 30px rgba(168,85,247,0.3),0 0 60px rgba(168,85,247,0.1);
+  --glow-blue:0 0 30px rgba(59,130,246,0.3);
+  --glow-cyan:0 0 20px rgba(6,182,212,0.4);
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg-void);
+  color:var(--text-primary);
+  font-family:'Rajdhani',sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg-deep)}
+::-webkit-scrollbar-thumb{background:var(--neon-purple);border-radius:2px}
+
+/* Animated grid background */
+.grid-bg{
+  position:fixed;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(59,130,246,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(59,130,246,0.03) 1px,transparent 1px);
+  background-size:50px 50px;
+  pointer-events:none;
+}
+.grid-bg::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(168,85,247,0.08) 0%,transparent 70%),
+             radial-gradient(ellipse 60% 40% at 80% 80%,rgba(59,130,246,0.06) 0%,transparent 60%);
+}
+
+/* Nav */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:64px;
+  background:rgba(2,4,9,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border-subtle);
+}
+.nav-logo{
+  font-family:'Orbitron',monospace;
+  font-size:1.2rem;font-weight:900;
+  background:linear-gradient(135deg,var(--neon-purple),var(--neon-blue));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:0.05em;cursor:pointer;
+}
+.nav-links{display:flex;gap:0.25rem;align-items:center}
+.nav-link{
+  padding:0.4rem 0.9rem;border-radius:6px;
+  color:var(--text-secondary);font-size:0.9rem;font-weight:500;
+  cursor:pointer;transition:all 0.2s;border:none;background:transparent;
+  font-family:'Rajdhani',sans-serif;letter-spacing:0.03em;
+}
+.nav-link:hover,.nav-link.active{color:var(--text-primary);background:rgba(168,85,247,0.1)}
+.nav-cta{
+  padding:0.45rem 1.2rem;border-radius:8px;
+  background:linear-gradient(135deg,var(--neon-purple),var(--neon-blue));
+  color:#fff;font-size:0.85rem;font-weight:600;
+  cursor:pointer;border:none;font-family:'Rajdhani',sans-serif;
+  letter-spacing:0.05em;transition:all 0.2s;
+}
+.nav-cta:hover{opacity:0.85;transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text-secondary);border-radius:2px;transition:all 0.3s}
+
+/* Buttons */
+.btn-primary{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.75rem 2rem;border-radius:10px;
+  background:linear-gradient(135deg,var(--neon-purple),var(--neon-blue));
+  color:#fff;font-size:1rem;font-weight:600;
+  cursor:pointer;border:none;font-family:'Rajdhani',sans-serif;
+  letter-spacing:0.05em;transition:all 0.25s;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--glow-purple)}
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.75rem 2rem;border-radius:10px;
+  background:transparent;
+  color:var(--text-primary);font-size:1rem;font-weight:600;
+  cursor:pointer;border:1px solid rgba(168,85,247,0.4);
+  font-family:'Rajdhani',sans-serif;letter-spacing:0.05em;transition:all 0.25s;
+}
+.btn-secondary:hover{background:rgba(168,85,247,0.1);border-color:var(--neon-purple)}
+.btn-sm{padding:0.5rem 1.2rem;font-size:0.85rem;border-radius:8px}
+.btn-danger{background:linear-gradient(135deg,#ef4444,#dc2626)}
+
+/* Cards */
+.card{
+  background:var(--bg-card);
+  border:1px solid var(--border-subtle);
+  border-radius:16px;padding:1.5rem;
+  transition:all 0.3s;
+}
+.card:hover{border-color:var(--border-glow);box-shadow:var(--glow-purple)}
+.card-glow{border-color:var(--border-glow)}
+
+/* Hero */
+.hero{
+  position:relative;z-index:1;
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:6rem 1.5rem 4rem;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.4rem 1rem;border-radius:100px;
+  background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.3);
+  color:var(--neon-purple);font-size:0.8rem;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2rem;
+}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--neon-purple);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(0.8)}}
+.hero-title{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(2.5rem,7vw,5rem);
+  font-weight:900;line-height:1.1;margin-bottom:1.5rem;
+  letter-spacing:-0.02em;
+}
+.hero-title .line1{display:block;color:var(--text-primary)}
+.hero-title .line2{
+  display:block;
+  background:linear-gradient(135deg,var(--neon-purple) 0%,var(--neon-blue) 50%,var(--neon-cyan) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{
+  font-size:1.15rem;color:var(--text-secondary);max-width:600px;
+  margin:0 auto 2.5rem;font-weight:400;
+}
+.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.hero-stats{
+  display:flex;gap:3rem;justify-content:center;flex-wrap:wrap;
+  margin-top:4rem;padding-top:3rem;
+  border-top:1px solid var(--border-subtle);
+}
+.stat-item{text-align:center}
+.stat-num{
+  font-family:'Orbitron',monospace;font-size:1.8rem;font-weight:700;
+  background:linear-gradient(135deg,var(--neon-purple),var(--neon-cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.stat-label{font-size:0.8rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em}
+
+/* Section */
+.section{position:relative;z-index:1;padding:5rem 1.5rem}
+.section-center{max-width:1100px;margin:0 auto}
+.section-tag{
+  display:inline-block;padding:0.3rem 0.8rem;border-radius:6px;
+  background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);
+  color:var(--neon-blue);font-size:0.75rem;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1rem;
+}
+.section-title{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(1.6rem,4vw,2.5rem);font-weight:700;
+  margin-bottom:0.75rem;
+}
+.section-sub{color:var(--text-secondary);font-size:1rem;max-width:520px}
+
+/* Feature grid */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem}
+.feat-card{
+  background:var(--bg-card);border:1px solid var(--border-subtle);
+  border-radius:16px;padding:2rem;position:relative;overflow:hidden;
+  transition:all 0.3s;cursor:default;
+}
+.feat-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(168,85,247,0.03),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.feat-card:hover{border-color:var(--border-glow);transform:translateY(-4px)}
+.feat-card:hover::before{opacity:1}
+.feat-icon{
+  width:52px;height:52px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;margin-bottom:1.25rem;
+}
+.feat-title{font-family:'Orbitron',monospace;font-size:1rem;font-weight:700;margin-bottom:0.5rem}
+.feat-desc{font-size:0.9rem;color:var(--text-secondary);line-height:1.6}
+
+/* Pricing */
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
+.price-card{
+  background:var(--bg-card);border:1px solid var(--border-subtle);
+  border-radius:20px;padding:2rem;text-align:center;position:relative;
+  transition:all 0.3s;
+}
+.price-card.popular{
+  border-color:var(--neon-purple);
+  box-shadow:0 0 40px rgba(168,85,247,0.2);
+}
+.popular-badge{
+  position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+  padding:0.3rem 1rem;border-radius:100px;
+  background:linear-gradient(135deg,var(--neon-purple),var(--neon-blue));
+  color:#fff;font-size:0.72rem;font-weight:700;letter-spacing:0.1em;
+  white-space:nowrap;
+}
+.plan-name{font-family:'Orbitron',monospace;font-size:0.85rem;font-weight:700;color:var(--neon-blue);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:0.75rem}
+.plan-price{font-family:'Orbitron',monospace;font-size:2.8rem;font-weight:900;line-height:1}
+.plan-price span{font-size:1rem;color:var(--text-secondary);font-family:'Rajdhani',sans-serif}
+.plan-period{font-size:0.85rem;color:var(--text-muted);margin-bottom:1.5rem}
+.plan-features{list-style:none;margin-bottom:2rem;text-align:left}
+.plan-features li{
+  display:flex;align-items:center;gap:0.6rem;
+  padding:0.5rem 0;font-size:0.9rem;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.plan-features li::before{content:'✦';color:var(--neon-purple);font-size:0.6rem}
+
+/* Dashboard */
+.dash-layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 64px);gap:0}
+.dash-sidebar{
+  background:var(--bg-deep);border-right:1px solid var(--border-subtle);
+  padding:1.5rem 1rem;
+}
+.dash-nav-item{
+  display:flex;align-items:center;gap:0.75rem;
+  padding:0.65rem 0.9rem;border-radius:10px;
+  color:var(--text-secondary);font-size:0.9rem;font-weight:500;
+  cursor:pointer;transition:all 0.2s;margin-bottom:0.25rem;
+  border:none;background:transparent;width:100%;font-family:'Rajdhani',sans-serif;
+  letter-spacing:0.03em;
+}
+.dash-nav-item:hover,.dash-nav-item.active{
+  background:rgba(168,85,247,0.12);color:var(--text-primary);
+}
+.dash-nav-item.active .dash-nav-icon{color:var(--neon-purple)}
+.dash-nav-icon{font-size:1rem;width:18px;text-align:center}
+.dash-content{padding:2rem;overflow-y:auto;max-height:calc(100vh - 64px)}
+.tool-output{
+  background:var(--bg-card2);border:1px solid var(--border-subtle);
+  border-radius:12px;padding:1.25rem;margin-top:1rem;min-height:80px;
+  font-size:0.9rem;line-height:1.7;color:var(--text-secondary);
+  white-space:pre-wrap;word-break:break-word;
+}
+.tool-output.loading{
+  display:flex;align-items:center;justify-content:center;gap:0.5rem;
+  color:var(--neon-purple);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{width:18px;height:18px;border:2px solid rgba(168,85,247,0.2);border-top-color:var(--neon-purple);border-radius:50%;animation:spin 0.8s linear infinite}
+
+/* Textarea / Input */
+textarea,input[type=text],input[type=email],input[type=password],input[type=number],select{
+  background:var(--bg-card2);
+  border:1px solid var(--border-subtle);
+  border-radius:10px;padding:0.75rem 1rem;
+  color:var(--text-primary);font-size:0.9rem;font-family:'Rajdhani',sans-serif;
+  width:100%;outline:none;transition:border-color 0.2s;
+  -webkit-appearance:none;
+}
+textarea:focus,input:focus,select:focus{border-color:rgba(168,85,247,0.5)}
+select option{background:var(--bg-card)}
+label{display:block;font-size:0.8rem;font-weight:600;color:var(--text-secondary);margin-bottom:0.4rem;letter-spacing:0.06em;text-transform:uppercase}
+
+/* Metrics */
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:2rem}
+.metric-card{
+  background:var(--bg-card);border:1px solid var(--border-subtle);
+  border-radius:12px;padding:1.25rem;text-align:center;
+}
+.metric-val{
+  font-family:'Orbitron',monospace;font-size:1.6rem;font-weight:700;
+  background:linear-gradient(135deg,var(--neon-purple),var(--neon-cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.metric-lbl{font-size:0.75rem;color:var(--text-muted);margin-top:0.25rem;text-transform:uppercase;letter-spacing:0.08em}
+
+/* QR / UPI */
+.qr-box{
+  display:inline-flex;flex-direction:column;align-items:center;gap:0.5rem;
+  padding:1.5rem;background:var(--bg-card);border:1px solid var(--border-glow);
+  border-radius:16px;
+}
+.qr-placeholder{
+  width:160px;height:160px;border-radius:8px;overflow:hidden;
+  background:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:0.7rem;color:#333;
+}
+.upi-id{
+  font-family:'Orbitron',monospace;font-size:0.85rem;
+  color:var(--neon-cyan);letter-spacing:0.05em;
+}
+
+/* Admin table */
+.admin-table{width:100%;border-collapse:collapse;font-size:0.85rem}
+.admin-table th{
+  text-align:left;padding:0.75rem 1rem;
+  background:var(--bg-deep);color:var(--text-muted);
+  font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;
+  border-bottom:1px solid var(--border-subtle);
+}
+.admin-table td{
+  padding:0.75rem 1rem;border-bottom:1px solid rgba(255,255,255,0.04);
+  color:var(--text-secondary);
+}
+.admin-table tr:hover td{background:rgba(255,255,255,0.02)}
+.badge{
+  display:inline-block;padding:0.2rem 0.6rem;border-radius:100px;
+  font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;
+}
+.badge-green{background:rgba(16,185,129,0.15);color:#10b981}
+.badge-yellow{background:rgba(245,158,11,0.15);color:#f59e0b}
+.badge-red{background:rgba(239,68,68,0.15);color:#ef4444}
+.badge-blue{background:rgba(59,130,246,0.15);color:#3b82f6}
+.badge-purple{background:rgba(168,85,247,0.15);color:#a855f7}
+
+/* Login */
+.auth-wrap{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:6rem 1.5rem 2rem;position:relative;z-index:1;
+}
+.auth-card{
+  width:100%;max-width:440px;
+  background:var(--bg-card);border:1px solid var(--border-glow);
+  border-radius:24px;padding:2.5rem;
+}
+.auth-logo{
+  font-family:'Orbitron',monospace;font-size:1.3rem;font-weight:900;
+  background:linear-gradient(135deg,var(--neon-purple),var(--neon-blue));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  text-align:center;margin-bottom:0.5rem;
+}
+.auth-sub{text-align:center;color:var(--text-secondary);font-size:0.9rem;margin-bottom:2rem}
+.form-group{margin-bottom:1.25rem}
+.divider{
+  display:flex;align-items:center;gap:1rem;margin:1.5rem 0;
+  color:var(--text-muted);font-size:0.8rem;
+}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--border-subtle)}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.contact-info h3{font-family:'Orbitron',monospace;font-size:1.2rem;margin-bottom:1rem}
+.contact-item{
+  display:flex;align-items:flex-start;gap:0.75rem;
+  margin-bottom:1.25rem;color:var(--text-secondary);font-size:0.9rem;
+}
+.contact-icon{
+  width:36px;height:36px;border-radius:8px;
+  background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;flex-shrink:0;
+}
+.success-msg{
+  padding:0.75rem 1rem;border-radius:8px;
+  background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);
+  color:#10b981;font-size:0.9rem;margin-top:1rem;
+}
+
+/* Mobile */
+@media(max-width:768px){
+  .nav-links{display:none;position:fixed;top:64px;left:0;right:0;
+    flex-direction:column;background:rgba(2,4,9,0.97);padding:1rem;
+    border-bottom:1px solid var(--border-subtle);z-index:999;gap:0.25rem;
+  }
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+  .contact-grid{grid-template-columns:1fr}
+  .dash-layout{grid-template-columns:1fr}
+  .dash-sidebar{display:none}
+  .dash-content{padding:1.25rem}
+  .hero-stats{gap:2rem}
+}
+@media(max-width:480px){
+  .hero-actions{flex-direction:column;align-items:center}
+  .btn-primary,.btn-secondary{width:100%;justify-content:center}
+}
+
+/* Glow orbs */
+.orb{
+  position:fixed;border-radius:50%;pointer-events:none;z-index:0;
+  filter:blur(80px);opacity:0.12;
+}
+.orb1{width:500px;height:500px;background:var(--neon-purple);top:-150px;right:-100px}
+.orb2{width:400px;height:400px;background:var(--neon-blue);bottom:-100px;left:-100px}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;z-index:9999;
+  padding:0.75rem 1.25rem;border-radius:12px;
+  background:var(--bg-card2);border:1px solid var(--border-glow);
+  color:var(--text-primary);font-size:0.9rem;
+  box-shadow:var(--glow-purple);
+  animation:slideIn 0.3s ease;
+}
+@keyframes slideIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* Tab switcher */
+.tabs{display:flex;gap:0.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab{
+  padding:0.4rem 1rem;border-radius:8px;font-size:0.85rem;font-weight:500;
+  cursor:pointer;border:1px solid var(--border-subtle);
+  background:transparent;color:var(--text-secondary);
+  font-family:'Rajdhani',sans-serif;transition:all 0.2s;
+}
+.tab.active{
+  background:rgba(168,85,247,0.15);border-color:rgba(168,85,247,0.4);
+  color:var(--text-primary);
+}
+
+/* Neon text */
+.neon-purple{color:var(--neon-purple)}
+.neon-blue{color:var(--neon-blue)}
+.neon-cyan{color:var(--neon-cyan)}
+.text-muted{color:var(--text-muted)}
+.text-secondary{color:var(--text-secondary)}
+
+/* Toggle */
+.toggle-wrap{display:flex;align-items:center;gap:0.5rem;font-size:0.85rem;color:var(--text-secondary)}
+.toggle{width:36px;height:20px;border-radius:10px;background:var(--border-subtle);
+  position:relative;cursor:pointer;transition:background 0.2s;border:none;flex-shrink:0}
+.toggle.on{background:var(--neon-purple)}
+.toggle::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;
+  border-radius:50%;background:#fff;transition:transform 0.2s}
+.toggle.on::after{transform:translateX(16px)}
+
+/* Progress bar */
+.progress{height:4px;border-radius:2px;background:rgba(255,255,255,0.08);margin-top:0.5rem}
+.progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--neon-purple),var(--neon-blue))}
+
+/* Floating label for admin table wrapper */
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--border-subtle)}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div id="root"></div>
+
+<script type="text/babel">
+const {useState, useEffect, useRef} = React;
+
+// ─────────── GEMINI API ───────────
+const GEMINI_KEY = "AIzaSyCwp60noTy27r6nsSskB6K5knJQdTHRi8I"; // User should add their API key
+
+async function callGemini(prompt) {
+  if (!GEMINI_KEY) {
+    await new Promise(r => setTimeout(r, 1500));
+    return mockGemini(prompt);
+  }
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${GEMINI_KEY}`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({contents: [{parts: [{text: prompt}]}]})
+    });
+    const data = await res.json();
+    return data.candidates?.[0]?.content?.parts?.[0]?.text || "No response.";
+  } catch {
+    return mockGemini(prompt);
+  }
+}
+
+function mockGemini(prompt) {
+  if (prompt.includes('viral script')) {
+    return `🎬 VIRAL SCRIPT — "${prompt.split('"')[1] || 'Your Topic'}"\n\n[HOOK - 3 sec]\n"Stop scrolling — you're losing money every day without knowing THIS."\n\n[VALUE - 20 sec]\nHere's what nobody tells you about growing your business in 2024...\n✅ Secret #1: AI handles 80% of your tasks for free\n✅ Secret #2: Small shopkeepers earning ₹50K+ monthly using this\n✅ Secret #3: You DON'T need technical skills\n\n[CTA - 5 sec]\nComment "NEXVORA" below and I'll DM you the free guide. Follow for daily growth hacks!\n\n#AIBusiness #SmallBusiness #GrowtHacks #Viral #India`;
+  }
+  if (prompt.includes('poster') || prompt.includes('design')) {
+    return `🎨 POSTER CONCEPT IDEAS\n\n1. NEON CONTRAST STYLE\n   • Background: Deep black with purple glow\n   • Headline: Bold white + neon accent\n   • Visual: Floating product + light rays\n   • CTA Button: Gradient purple-blue\n   • Best for: Instagram, Facebook Ads\n\n2. MINIMALIST PREMIUM\n   • Clean white space with single hero image\n   • Typography-driven layout\n   • Color: Gold accent on white\n   • Best for: Premium products\n\n3. DESI FESTIVE\n   • Warm saffron + gold palette\n   • Decorative border pattern\n   • Hindi + English bilingual text\n   • Best for: Festival sales, Diwali, Eid\n\n📱 Size Recommendations:\n• Instagram Post: 1080×1080\n• Story/Reel: 1080×1920\n• WhatsApp: 1280×720`;
+  }
+  if (prompt.includes('business') || prompt.includes('growth')) {
+    return `📈 BUSINESS GROWTH ROADMAP\n\nPhase 1 — FOUNDATION (Month 1-2)\n• Create Google Business Profile (FREE)\n• Set up WhatsApp Business with catalog\n• Post 3x per week on Instagram\n• Collect customer reviews actively\n\nPhase 2 — SCALE (Month 3-4)\n• Run targeted Meta Ads (₹200/day budget)\n• Launch WhatsApp broadcast list (500+ contacts)\n• Partner with 2 local complementary businesses\n• Add UPI QR code at every touchpoint\n\nPhase 3 — SYSTEMIZE (Month 5-6)\n• Hire 1 part-time social media helper\n• Build email/WhatsApp drip campaigns\n• Launch loyalty card program\n• Explore Amazon/Flipkart seller account\n\n💡 Quick Win: Post a "before vs after" story TODAY — guaranteed 3x engagement!`;
+  }
+  return `✨ Here's your AI-generated content:\n\nBased on your input, here are key insights and recommendations tailored for your business:\n\n1. Focus on mobile-first content strategy\n2. Leverage short-form video for maximum reach\n3. Build community through consistent engagement\n4. Track metrics weekly and adjust strategy\n\nNEXVORA AI is ready to help you grow! 🚀`;
+}
+
+// ─────────── MOCK DATA ───────────
+const mockUsers = [
+  {id:1, name:'Amit Sharma', email:'amit@gmail.com', plan:'Pro', status:'Active', utr:'UTR8821234567', paid:'₹999', date:'2024-01-15'},
+  {id:2, name:'Priya Singh', email:'priya@mail.com', plan:'Starter', status:'Active', utr:'UTR9912345678', paid:'₹299', date:'2024-01-18'},
+  {id:3, name:'Rajesh Gupta', email:'rajesh@biz.in', plan:'Business', status:'Pending', utr:'UTR1023456789', paid:'₹2499', date:'2024-01-20'},
+  {id:4, name:'Sunita Devi', email:'sunita@shop.com', plan:'Pro', status:'Active', utr:'UTR2134567890', paid:'₹999', date:'2024-01-22'},
+  {id:5, name:'Vikas Mehta', email:'vikas@trade.in', plan:'Starter', status:'Expired', utr:'UTR3245678901', paid:'₹299', date:'2024-01-10'},
+];
+
+// ─────────── TOAST ───────────
+function Toast({msg, onClose}) {
+  useEffect(() => {
+    const t = setTimeout(onClose, 3000);
+    return () => clearTimeout(t);
+  }, []);
+  return <div className="toast">✦ {msg}</div>;
+}
+
+// ─────────── NAV ───────────
+function Nav({page, setPage}) {
+  const [open, setOpen] = useState(false);
+  const links = [{k:'home',l:'Home'},{k:'features',l:'Features'},{k:'pricing',l:'Pricing'},{k:'contact',l:'Contact'}];
+  return (
+    <nav className="nav">
+      <div className="nav-logo" onClick={() => setPage('home')}>NEXVORA AI</div>
+      <div className={`nav-links${open?' open':''}`}>
+        {links.map(({k,l}) => (
+          <button key={k} className={`nav-link${page===k?' active':''}`} onClick={() => {setPage(k);setOpen(false)}}>{l}</button>
+        ))}
+        <button className="nav-link" onClick={() => {setPage('login');setOpen(false)}}>Login</button>
+        <button className="nav-cta" onClick={() => {setPage('pricing');setOpen(false)}}>Get Started</button>
+      </div>
+      <button className="hamburger" onClick={() => setOpen(!open)} aria-label="Menu">
+        <span/><span/><span/>
+      </button>
+    </nav>
+  );
+}
+
+// ─────────── HOME ───────────
+function Home({setPage}) {
+  const features = [
+    {icon:'🎬', color:'rgba(168,85,247,0.15)', title:'Viral Script Generator', desc:'Create scroll-stopping scripts for Reels, YouTube Shorts & TikTok in seconds. Powered by AI trained on 10M+ viral videos.'},
+    {icon:'🎨', color:'rgba(59,130,246,0.15)', title:'AI Poster Idea Generator', desc:'Generate stunning poster concepts, color palettes & layout ideas for any product, festival or campaign.'},
+    {icon:'📈', color:'rgba(6,182,212,0.15)', title:'Business Growth Ideas', desc:'Get personalized growth strategies for your shop, startup or brand — tailored to your budget and market.'},
+    {icon:'💳', color:'rgba(236,72,153,0.15)', title:'UPI Payment Integration', desc:'Accept payments instantly via QR code and UPI. Auto-verify UTR numbers and manage subscriptions.'},
+    {icon:'📊', color:'rgba(168,85,247,0.15)', title:'Analytics Dashboard', desc:'Track content performance, revenue, and customer growth with a real-time futuristic dashboard.'},
+    {icon:'🤖', color:'rgba(59,130,246,0.15)', title:'AI Content Calendar', desc:'Auto-generate weekly posting schedules, captions, and hashtag sets for consistent brand growth.'},
+  ];
+  return (
+    <main>
+      {/* Hero */}
+      <section className="hero">
+        <div className="hero-badge">
+          <span/>AI-Powered Growth Platform
+        </div>
+        <h1 className="hero-title">
+          <span className="line1">GROW SMARTER</span>
+          <span className="line2">WITH NEXVORA AI</span>
+        </h1>
+        <p className="hero-sub">
+          The all-in-one AI platform for creators, businesses, and small shopkeepers to generate viral content, design ideas, and growth strategies — in seconds.
+        </p>
+        <div className="hero-actions">
+          <button className="btn-primary" onClick={() => setPage('dashboard')}>⚡ Launch Dashboard</button>
+          <button className="btn-secondary" onClick={() => setPage('pricing')}>View Plans</button>
+        </div>
+        <div className="hero-stats">
+          <div className="stat-item"><div className="stat-num">50K+</div><div className="stat-label">Active Users</div></div>
+          <div className="stat-item"><div className="stat-num">2M+</div><div className="stat-label">Scripts Generated</div></div>
+          <div className="stat-item"><div className="stat-num">98%</div><div className="stat-label">Satisfaction Rate</div></div>
+          <div className="stat-item"><div className="stat-num">₹10Cr+</div><div className="stat-label">Revenue Generated</div></div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="section" id="features">
+        <div className="section-center">
+          <div className="section-tag">Core Features</div>
+          <h2 className="section-title">Everything You Need to <span className="neon-purple">Dominate</span></h2>
+          <p className="section-sub">From viral content to business growth — NEXVORA AI handles it all.</p>
+          <div className="feat-grid">
+            {features.map((f,i) => (
+              <div key={i} className="feat-card">
+                <div className="feat-icon" style={{background:f.color}}>{f.icon}</div>
+                <div className="feat-title">{f.title}</div>
+                <p className="feat-desc">{f.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Banner */}
+      <section className="section">
+        <div className="section-center">
+          <div style={{
+            background:'linear-gradient(135deg,rgba(168,85,247,0.12),rgba(59,130,246,0.12))',
+            border:'1px solid rgba(168,85,247,0.3)',
+            borderRadius:'24px',padding:'3rem',textAlign:'center'
+          }}>
+            <h2 style={{fontFamily:"'Orbitron',monospace",fontSize:'1.8rem',fontWeight:700,marginBottom:'1rem'}}>
+              Ready to Grow with AI?
+            </h2>
+            <p style={{color:'var(--text-secondary)',marginBottom:'2rem'}}>
+              Join 50,000+ creators and businesses already using NEXVORA AI.
+            </p>
+            <button className="btn-primary" onClick={() => setPage('pricing')}>Start Free Today →</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+// ─────────── DASHBOARD ───────────
+function Dashboard() {
+  const [tool, setTool] = useState('scripts');
+  const [input, setInput] = useState('');
+  const [niche, setNiche] = useState('');
+  const [tone, setTone] = useState('engaging');
+  const [platform, setPlatform] = useState('instagram');
+  const [output, setOutput] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [history, setHistory] = useState([]);
+  const [activeTab, setActiveTab] = useState('generate');
+
+  const tools = [
+    {k:'scripts', icon:'🎬', label:'Script Generator'},
+    {k:'poster', icon:'🎨', label:'Poster Ideas'},
+    {k:'growth', icon:'📈', label:'Growth Ideas'},
+    {k:'payment', icon:'💳', label:'Payments'},
+  ];
+
+  async function generate() {
+    if (!input.trim()) return;
+    setLoading(true);
+    setOutput('');
+    let prompt = '';
+    if (tool === 'scripts') {
+      prompt = `Create a viral script for a short video on topic: "${input}". Platform: ${platform}. Tone: ${tone}. Niche: ${niche || 'general'}. Make it engaging, include hook, main content, and CTA.`;
+    } else if (tool === 'poster') {
+      prompt = `Generate creative poster design ideas for: "${input}". Include color schemes, layout concepts, typography suggestions, and design elements. Target: ${niche || 'general audience'}.`;
+    } else {
+      prompt = `Give detailed business growth ideas for: "${input}". Business type: ${niche || 'general'}. Include actionable steps, budget estimates, and timeline. Focus on Indian market.`;
+    }
+    const res = await callGemini(prompt);
+    setOutput(res);
+    setHistory(h => [{tool, input, output:res, time: new Date().toLocaleTimeString()},...h.slice(0,9)]);
+    setLoading(false);
+  }
+
+  const metrics = [
+    {val:'247', lbl:'Generations'},
+    {val:'18', lbl:'Scripts Made'},
+    {val:'43', lbl:'Poster Ideas'},
+    {val:'186', lbl:'Growth Plans'},
+  ];
+
+  return (
+    <div style={{position:'relative',zIndex:1,paddingTop:'64px'}}>
+      <div className="dash-layout">
+        {/* Sidebar */}
+        <aside className="dash-sidebar">
+          <div style={{marginBottom:'2rem'}}>
+            <div style={{fontSize:'0.7rem',color:'var(--text-muted)',letterSpacing:'0.1em',textTransform:'uppercase',marginBottom:'0.75rem',padding:'0 0.5rem'}}>AI Tools</div>
+            {tools.map(t => (
+              <button key={t.k} className={`dash-nav-item${tool===t.k?' active':''}`} onClick={() => {setTool(t.k);setOutput('')}}>
+                <span className="dash-nav-icon">{t.icon}</span>{t.label}
+              </button>
+            ))}
+          </div>
+          <div style={{marginBottom:'2rem'}}>
+            <div style={{fontSize:'0.7rem',color:'var(--text-muted)',letterSpacing:'0.1em',textTransform:'uppercase',marginBottom:'0.75rem',padding:'0 0.5rem'}}>Account</div>
+            <button className="dash-nav-item"><span className="dash-nav-icon">👤</span>Profile</button>
+            <button className="dash-nav-item"><span className="dash-nav-icon">⚙️</span>Settings</button>
+            <button className="dash-nav-item"><span className="dash-nav-icon">🔒</span>Admin Panel</button>
+          </div>
+          <div style={{padding:'0.75rem',background:'rgba(168,85,247,0.08)',border:'1px solid rgba(168,85,247,0.2)',borderRadius:'10px',fontSize:'0.78rem',color:'var(--text-secondary)'}}>
+            <div style={{fontWeight:600,color:'var(--neon-purple)',marginBottom:'0.3rem'}}>Pro Plan</div>
+            <div>Generations left</div>
+            <div className="progress" style={{margin:'0.5rem 0'}}><div className="progress-fill" style={{width:'63%'}}/></div>
+            <div>63 / 100 used</div>
+          </div>
+        </aside>
+
+        {/* Main */}
+        <div className="dash-content">
+          {/* Metrics */}
+          <div className="metric-grid">
+            {metrics.map((m,i) => (
+              <div key={i} className="metric-card">
+                <div className="metric-val">{m.val}</div>
+                <div className="metric-lbl">{m.lbl}</div>
+              </div>
+            ))}
+          </div>
+
+          {/* Tabs */}
+          <div className="tabs">
+            <button className={`tab${activeTab==='generate'?' active':''}`} onClick={() => setActiveTab('generate')}>⚡ Generate</button>
+            <button className={`tab${activeTab==='history'?' active':''}`} onClick={() => setActiveTab('history')}>📋 History</button>
+          </div>
+
+          {activeTab === 'generate' && tool !== 'payment' && (
+            <div>
+              <h2 style={{fontFamily:"'Orbitron',monospace",fontSize:'1.1rem',fontWeight:700,marginBottom:'1.5rem'}}>
+                {tool==='scripts'?'🎬 Viral Script Generator':tool==='poster'?'🎨 Poster Idea Generator':'📈 Business Growth Ideas'}
+              </h2>
+              <div style={{display:'grid',gap:'1rem',marginBottom:'1rem'}}>
+                <div className="form-group">
+                  <label>{tool==='scripts'?'Topic / Product':tool==='poster'?'Product / Event':'Business Type / Challenge'}</label>
+                  <input type="text" value={input} onChange={e => setInput(e.target.value)}
+                    placeholder={tool==='scripts'?'e.g. My new herbal tea brand':tool==='poster'?'e.g. Diwali sale, saree collection':'e.g. Grocery shop in small town'}
+                    onKeyDown={e => e.key==='Enter' && generate()}
+                  />
+                </div>
+                <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}}>
+                  <div className="form-group">
+                    <label>Niche / Industry</label>
+                    <input type="text" value={niche} onChange={e => setNiche(e.target.value)} placeholder="e.g. fashion, food, tech"/>
+                  </div>
+                  {tool==='scripts' ? (
+                    <div className="form-group">
+                      <label>Platform</label>
+                      <select value={platform} onChange={e => setPlatform(e.target.value)}>
+                        <option value="instagram">Instagram Reels</option>
+                        <option value="youtube">YouTube Shorts</option>
+                        <option value="tiktok">TikTok</option>
+                        <option value="whatsapp">WhatsApp Status</option>
+                      </select>
+                    </div>
+                  ) : (
+                    <div className="form-group">
+                      <label>Tone / Style</label>
+                      <select value={tone} onChange={e => setTone(e.target.value)}>
+                        <option value="engaging">Engaging</option>
+                        <option value="professional">Professional</option>
+                        <option value="casual">Casual / Desi</option>
+                        <option value="urgent">Urgent / Salesy</option>
+                      </select>
+                    </div>
+                  )}
+                </div>
+                <button className="btn-primary" onClick={generate} disabled={loading} style={{width:'fit-content'}}>
+                  {loading ? '⏳ Generating...' : '⚡ Generate Now'}
+                </button>
+              </div>
+              <div className={`tool-output${loading?' loading':''}`}>
+                {loading ? (<><div className="spinner"/><span>AI is crafting your content...</span></>) : output || <span style={{color:'var(--text-muted)'}}>Your AI-generated content will appear here. Fill in the form above and click Generate.</span>}
+              </div>
+              {output && (
+                <div style={{display:'flex',gap:'0.75rem',marginTop:'0.75rem'}}>
+                  <button className="btn-secondary btn-sm" onClick={() => navigator.clipboard.writeText(output)}>📋 Copy</button>
+                  <button className="btn-secondary btn-sm" onClick={() => {setOutput('');setInput('')}}>🔄 Reset</button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {activeTab === 'generate' && tool === 'payment' && <PaymentSection/>}
+
+          {activeTab === 'history' && (
+            <div>
+              <h2 style={{fontFamily:"'Orbitron',monospace",fontSize:'1.1rem',fontWeight:700,marginBottom:'1.5rem'}}>📋 Generation History</h2>
+              {history.length === 0 ? (
+                <div style={{color:'var(--text-muted)',textAlign:'center',padding:'3rem'}}>No history yet. Generate something first!</div>
+              ) : history.map((h,i) => (
+                <div key={i} className="card" style={{marginBottom:'0.75rem'}}>
+                  <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'0.5rem'}}>
+                    <span style={{fontSize:'0.8rem',fontWeight:600,color:'var(--neon-purple)',textTransform:'uppercase',letterSpacing:'0.06em'}}>{h.tool}</span>
+                    <span style={{fontSize:'0.75rem',color:'var(--text-muted)'}}>{h.time}</span>
+                  </div>
+                  <div style={{fontSize:'0.9rem',fontWeight:600,marginBottom:'0.5rem'}}>{h.input}</div>
+                  <div style={{fontSize:'0.8rem',color:'var(--text-secondary)',overflow:'hidden',maxHeight:'80px',WebkitLineClamp:3,display:'-webkit-box',WebkitBoxOrient:'vertical'}}>{h.output}</div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─────────── PAYMENT ───────────
+function PaymentSection() {
+  const [utr, setUtr] = useState('');
+  const [verifying, setVerifying] = useState(false);
+  const [verifyResult, setVerifyResult] = useState('');
+  const [selectedPlan, setSelectedPlan] = useState('pro');
+
+  const plans = {starter:{name:'Starter',amount:'₹299',upi:'nexvora@upi'},pro:{name:'Pro',amount:'₹999',upi:'nexvora@upi'},business:{name:'Business',amount:'₹2499',upi:'nexvora@upi'}};
+  const plan = plans[selectedPlan];
+
+  // SVG QR code placeholder
+  const QRCode = () => (
+    <svg width="140" height="140" viewBox="0 0 140 140" fill="none">
+      {/* QR pattern */}
+      {[0,1,2,3,4,5,6].map(r => [0,1,2,3,4,5,6].map(c => {
+        const pattern = [[1,1,1,1,1,1,1],[1,0,0,0,0,0,1],[1,0,1,1,1,0,1],[1,0,1,0,1,0,1],[1,0,1,1,1,0,1],[1,0,0,0,0,0,1],[1,1,1,1,1,1,1]];
+        return pattern[r][c] ? <rect key={`${r}-${c}`} x={8+c*10} y={8+r*10} width={9} height={9} fill="#1a0533" rx={1}/> : null;
+      }))}
+      {[0,1,2,3,4,5,6].map(r => [0,1,2,3,4,5,6].map(c => {
+        const pattern = [[1,1,1,1,1,1,1],[1,0,0,0,0,0,1],[1,0,1,1,1,0,1],[1,0,1,0,1,0,1],[1,0,1,1,1,0,1],[1,0,0,0,0,0,1],[1,1,1,1,1,1,1]];
+        return pattern[r][c] ? <rect key={`tr-${r}-${c}`} x={78+c*10} y={8+r*10} width={9} height={9} fill="#1a0533" rx={1}/> : null;
+      }))}
+      {[0,1,2,3,4,5,6].map(r => [0,1,2,3,4,5,6].map(c => {
+        const pattern = [[1,1,1,1,1,1,1],[1,0,0,0,0,0,1],[1,0,1,1,1,0,1],[1,0,1,0,1,0,1],[1,0,1,1,1,0,1],[1,0,0,0,0,0,1],[1,1,1,1,1,1,1]];
+        return pattern[r][c] ? <rect key={`bl-${r}-${c}`} x={8+c*10} y={78+r*10} width={9} height={9} fill="#1a0533" rx={1}/> : null;
+      }))}
+      {/* Center data dots */}
+      {Array.from({length:16},(_,i) => <rect key={`d${i}`} x={38+(i%4)*15} y={38+Math.floor(i/4)*15} width={8} height={8} fill={Math.random()>0.4?"#1a0533":"transparent"} rx={1}/>)}
+      <text x="70" y="132" textAnchor="middle" fontSize="8" fill="#333" fontFamily="monospace">NEXVORA AI</text>
+    </svg>
+  );
+
+  async function verifyUTR() {
+    if (utr.length < 10) return setVerifyResult('⚠️ Please enter a valid UTR number (min 10 digits)');
+    setVerifying(true);
+    setVerifyResult('');
+    await new Promise(r => setTimeout(r, 2000));
+    const found = mockUsers.find(u => u.utr === utr);
+    setVerifying(false);
+    setVerifyResult(found
+      ? `✅ Payment Verified!\nUser: ${found.name} | Plan: ${found.plan} | Amount: ${found.paid}\nActivation: Complete 🎉`
+      : `❌ UTR not found. Please check the number or contact support@nexvora.ai`
+    );
+  }
+
+  return (
+    <div>
+      <h2 style={{fontFamily:"'Orbitron',monospace",fontSize:'1.1rem',fontWeight:700,marginBottom:'1.5rem'}}>💳 UPI Payment Center</h2>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1.5rem',marginBottom:'2rem'}}>
+        <div>
+          <div className="form-group" style={{marginBottom:'1rem'}}>
+            <label>Select Plan</label>
+            <select value={selectedPlan} onChange={e => setSelectedPlan(e.target.value)}>
+              <option value="starter">Starter — ₹299/month</option>
+              <option value="pro">Pro — ₹999/month</option>
+              <option value="business">Business — ₹2499/month</option>
+            </select>
+          </div>
+          <div style={{padding:'1.25rem',background:'var(--bg-card2)',border:'1px solid var(--border-glow)',borderRadius:'12px',marginBottom:'1rem'}}>
+            <div style={{fontSize:'0.8rem',color:'var(--text-muted)',marginBottom:'0.5rem'}}>Pay via UPI</div>
+            <div className="upi-id">nexvora@paytm</div>
+            <div style={{fontSize:'0.8rem',color:'var(--text-secondary)',marginTop:'0.5rem'}}>or scan QR code</div>
+            <div style={{marginTop:'0.75rem',fontSize:'1.4rem',fontFamily:"'Orbitron',monospace",fontWeight:700,color:'var(--neon-purple)'}}>{plan.amount}</div>
+            <div style={{fontSize:'0.8rem',color:'var(--text-muted)'}}>{plan.name} Plan / month</div>
+          </div>
+          <div style={{fontSize:'0.8rem',color:'var(--text-muted)',lineHeight:1.6}}>
+            ✅ Instant activation after UTR verification<br/>
+            ✅ Supported: PhonePe, GPay, Paytm, BHIM<br/>
+            ✅ Safe & secure UPI payment
+          </div>
+        </div>
+        <div style={{display:'flex',flexDirection:'column',alignItems:'center',gap:'1rem'}}>
+          <div className="qr-box">
+            <div className="qr-placeholder">
+              <QRCode/>
+            </div>
+            <div className="upi-id">nexvora@paytm</div>
+            <div style={{fontSize:'0.75rem',color:'var(--text-muted)'}}>Scan with any UPI app</div>
+          </div>
+        </div>
+      </div>
+
+      {/* UTR Verification */}
+      <div style={{background:'var(--bg-card2)',border:'1px solid var(--border-subtle)',borderRadius:'16px',padding:'1.5rem'}}>
+        <h3 style={{fontFamily:"'Orbitron',monospace",fontSize:'0.95rem',fontWeight:700,marginBottom:'0.25rem'}}>🔐 UTR Verification</h3>
+        <p style={{fontSize:'0.85rem',color:'var(--text-secondary)',marginBottom:'1.25rem'}}>After payment, enter your UTR number to activate your plan instantly.</p>
+        <div style={{display:'flex',gap:'0.75rem',flexWrap:'wrap'}}>
+          <input type="text" value={utr} onChange={e => setUtr(e.target.value)}
+            placeholder="Enter UTR / Transaction ID (e.g. UTR8821234567)"
+            style={{flex:1,minWidth:'220px'}}
+          />
+          <button className="btn-primary btn-sm" onClick={verifyUTR} disabled={verifying}>
+            {verifying ? '⏳ Verifying...' : '🔍 Verify Payment'}
+          </button>
+        </div>
+        {verifyResult && (
+          <div style={{
+            marginTop:'1rem',padding:'0.9rem 1rem',borderRadius:'10px',
+            background: verifyResult.startsWith('✅') ? 'rgba(16,185,129,0.1)' : 'rgba(239,68,68,0.1)',
+            border: `1px solid ${verifyResult.startsWith('✅') ? 'rgba(16,185,129,0.3)' : 'rgba(239,68,68,0.3)'}`,
+            color: verifyResult.startsWith('✅') ? '#10b981' : '#ef4444',
+            fontSize:'0.9rem',whiteSpace:'pre-line'
+          }}>{verifyResult}</div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ─────────── PRICING ───────────
+function Pricing({setPage}) {
+  const [annual, setAnnual] = useState(false);
+  const plans = [
+    {
+      name:'Starter',price:annual?'₹199':'₹299',period:'/ month',
+      features:['50 AI Generations / month','Viral Script Generator','Poster Idea Generator','Email Support','1 User'],
+    },
+    {
+      name:'Pro',price:annual?'₹799':'₹999',period:'/ month',popular:true,
+      features:['Unlimited Generations','All 3 AI Tools','Business Growth AI','Priority Support','3 Users','Advanced Analytics','Custom Branding'],
+    },
+    {
+      name:'Business',price:annual?'₹1999':'₹2499',period:'/ month',
+      features:['Unlimited Everything','White-label Dashboard','API Access','Dedicated Manager','Unlimited Users','Custom AI Training','Admin Panel Access','UTR Auto-Verification'],
+    },
+  ];
+  return (
+    <main style={{paddingTop:'64px',position:'relative',zIndex:1}}>
+      <section className="section">
+        <div className="section-center" style={{textAlign:'center'}}>
+          <div className="section-tag">Pricing</div>
+          <h1 className="section-title">Simple, Transparent <span className="neon-purple">Pricing</span></h1>
+          <p className="section-sub" style={{margin:'0 auto 2rem'}}>No hidden fees. Pay via UPI. Cancel anytime.</p>
+          <div style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'0.75rem',marginBottom:'3rem'}}>
+            <span style={{fontSize:'0.9rem',color:annual?'var(--text-muted)':'var(--text-primary)'}}>Monthly</span>
+            <button className={`toggle${annual?' on':''}`} onClick={() => setAnnual(!annual)}/>
+            <span style={{fontSize:'0.9rem',color:annual?'var(--text-primary)':'var(--text-muted)'}}>Annual <span className="badge badge-green">Save 33%</span></span>
+          </div>
+          <div className="pricing-grid">
+            {plans.map((p,i) => (
+              <div key={i} className={`price-card${p.popular?' popular':''}`}>
+                {p.popular && <div className="popular-badge">✦ MOST POPULAR</div>}
+                <div className="plan-name">{p.name}</div>
+                <div className="plan-price">{p.price}<span> INR</span></div>
+                <div className="plan-period">{p.period} · Billed {annual?'annually':'monthly'}</div>
+                <ul className="plan-features">
+                  {p.features.map((f,j) => <li key={j}>{f}</li>)}
+                </ul>
+                <button className={p.popular?'btn-primary':'btn-secondary'} style={{width:'100%'}} onClick={() => setPage('login')}>
+                  {p.popular?'Get Started →':'Choose Plan'}
+                </button>
+              </div>
+            ))}
+          </div>
+          <div style={{marginTop:'3rem',padding:'2rem',background:'var(--bg-card)',border:'1px solid var(--border-subtle)',borderRadius:'16px'}}>
+            <h3 style={{fontFamily:"'Orbitron',monospace",fontSize:'1rem',marginBottom:'1rem'}}>💳 Pay via UPI — Instant Activation</h3>
+            <div style={{display:'flex',gap:'1.5rem',justifyContent:'center',flexWrap:'wrap',fontSize:'0.85rem',color:'var(--text-secondary)'}}>
+              <span>✅ PhonePe</span><span>✅ Google Pay</span><span>✅ Paytm</span><span>✅ BHIM UPI</span><span>✅ Net Banking</span>
+            </div>
+            <div style={{marginTop:'0.75rem',fontSize:'0.8rem',color:'var(--text-muted)'}}>
+              UPI ID: <span style={{color:'var(--neon-cyan)',fontFamily:"'Orbitron',monospace"}}>nexvora@paytm</span> · Instant UTR verification
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+// ─────────── LOGIN ───────────
+function Login({setPage}) {
+  const [isLogin, setIsLogin] = useState(true);
+  const [email, setEmail] = useState('');
+  const [pass, setPass] = useState('');
+  const [name, setName] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [msg, setMsg] = useState('');
+
+  async function handleAuth() {
+    if (!email || !pass) return;
+    setLoading(true);
+    await new Promise(r => setTimeout(r, 1500));
+    setLoading(false);
+    if (email === 'admin@nexvora.ai') {
+      setPage('admin');
+    } else {
+      setPage('dashboard');
+    }
+  }
+
+  return (
+    <div className="auth-wrap">
+      <div className="auth-card">
+        <div className="auth-logo">NEXVORA AI</div>
+        <div className="auth-sub">{isLogin ? 'Welcome back, Creator' : 'Join 50K+ Creators & Businesses'}</div>
+        {!isLogin && (
+          <div className="form-group">
+            <label>Full Name</label>
+            <input type="text" value={name} onChange={e => setName(e.target.value)} placeholder="Amit Sharma"/>
+          </div>
+        )}
+        <div className="form-group">
+          <label>Email</label>
+          <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com"/>
+        </div>
+        <div className="form-group">
+          <label>Password</label>
+          <input type="password" value={pass} onChange={e => setPass(e.target.value)} placeholder="••••••••" onKeyDown={e => e.key==='Enter' && handleAuth()}/>
+        </div>
+        {isLogin && (
+          <div style={{textAlign:'right',marginBottom:'1.25rem'}}>
+            <span style={{fontSize:'0.8rem',color:'var(--neon-purple)',cursor:'pointer'}}>Forgot password?</span>
+          </div>
+        )}
+        <button className="btn-primary" style={{width:'100%',justifyContent:'center'}} onClick={handleAuth} disabled={loading}>
+          {loading ? '⏳ Please wait...' : isLogin ? '⚡ Login to Dashboard' : '🚀 Create Account'}
+        </button>
+        <div className="divider">or</div>
+        <button className="btn-secondary" style={{width:'100%',justifyContent:'center'}}>
+          <svg width="16" height="16" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+          Continue with Google
+        </button>
+        <div style={{textAlign:'center',marginTop:'1.5rem',fontSize:'0.85rem',color:'var(--text-muted)'}}>
+          {isLogin ? "Don't have an account? " : 'Already have an account? '}
+          <span style={{color:'var(--neon-purple)',cursor:'pointer'}} onClick={() => setIsLogin(!isLogin)}>
+            {isLogin ? 'Sign Up Free' : 'Login'}
+          </span>
+        </div>
+        <div style={{textAlign:'center',marginTop:'0.5rem',fontSize:'0.75rem',color:'var(--text-muted)'}}>
+          💡 Admin: admin@nexvora.ai / any password
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─────────── ADMIN ───────────
+function Admin() {
+  const [tab, setTab] = useState('users');
+  const [utrInput, setUtrInput] = useState('');
+  const [utrResult, setUtrResult] = useState('');
+  const [search, setSearch] = useState('');
+
+  const filtered = mockUsers.filter(u =>
+    u.name.toLowerCase().includes(search.toLowerCase()) ||
+    u.email.toLowerCase().includes(search.toLowerCase()) ||
+    u.utr.toLowerCase().includes(search.toLowerCase())
+  );
+
+  function verifyUTR() {
+    const found = mockUsers.find(u => u.utr === utrInput.trim());
+    setUtrResult(found
+      ? `✅ Valid | User: ${found.name} | Plan: ${found.plan} | Paid: ${found.paid}`
+      : '❌ UTR not found in system'
+    );
+  }
+
+  const totalRevenue = mockUsers.filter(u=>u.status==='Active').reduce((s,u)=>s+parseInt(u.paid.replace('₹','').replace(',','')),0);
+
+  return (
+    <div style={{paddingTop:'64px',position:'relative',zIndex:1}}>
+      <div style={{padding:'2rem',maxWidth:'1100px',margin:'0 auto'}}>
+        <div style={{display:'flex',alignItems:'center',gap:'1rem',marginBottom:'2rem'}}>
+          <div style={{
+            width:'42px',height:'42px',borderRadius:'10px',
+            background:'linear-gradient(135deg,var(--neon-purple),var(--neon-blue))',
+            display:'flex',alignItems:'center',justifyContent:'center',fontSize:'1.1rem'
+          }}>🔒</div>
+          <div>
+            <h1 style={{fontFamily:"'Orbitron',monospace",fontSize:'1.2rem',fontWeight:700}}>Admin Dashboard</h1>
+            <div style={{fontSize:'0.8rem',color:'var(--text-muted)'}}>NEXVORA AI Control Panel</div>
+          </div>
+        </div>
+
+        {/* Admin metrics */}
+        <div className="metric-grid" style={{gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))'}}>
+          {[
+            {val:mockUsers.length,lbl:'Total Users'},
+            {val:mockUsers.filter(u=>u.status==='Active').length,lbl:'Active'},
+            {val:mockUsers.filter(u=>u.plan==='Pro').length,lbl:'Pro Users'},
+            {val:`₹${totalRevenue.toLocaleString('en-IN')}`,lbl:'Revenue'},
+          ].map((m,i) => (
+            <div key={i} className="metric-card">
+              <div className="metric-val">{m.val}</div>
+              <div className="metric-lbl">{m.lbl}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="tabs">
+          <button className={`tab${tab==='users'?' active':''}`} onClick={() => setTab('users')}>👥 Users</button>
+          <button className={`tab${tab==='utr'?' active':''}`} onClick={() => setTab('utr')}>🔍 UTR Verify</button>
+          <button className={`tab${tab==='settings'?' active':''}`} onClick={() => setTab('settings')}>⚙️ Settings</button>
+        </div>
+
+        {tab === 'users' && (
+          <div>
+            <div style={{marginBottom:'1rem'}}>
+              <input type="text" value={search} onChange={e => setSearch(e.target.value)} placeholder="🔍  Search by name, email, or UTR..."/>
+            </div>
+            <div className="table-wrap">
+              <table className="admin-table">
+                <thead>
+                  <tr>
+                    <th>#</th><th>Name</th><th>Email</th><th>Plan</th><th>Status</th><th>UTR</th><th>Paid</th><th>Date</th><th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {filtered.map(u => (
+                    <tr key={u.id}>
+                      <td>{u.id}</td>
+                      <td style={{fontWeight:600,color:'var(--text-primary)'}}>{u.name}</td>
+                      <td>{u.email}</td>
+                      <td><span className={`badge ${u.plan==='Business'?'badge-purple':u.plan==='Pro'?'badge-blue':'badge-green'}`}>{u.plan}</span></td>
+                      <td><span className={`badge ${u.status==='Active'?'badge-green':u.status==='Pending'?'badge-yellow':'badge-red'}`}>{u.status}</span></td>
+                      <td style={{fontFamily:'monospace',fontSize:'0.75rem'}}>{u.utr}</td>
+                      <td style={{color:'var(--neon-cyan)'}}>{u.paid}</td>
+                      <td>{u.date}</td>
+                      <td>
+                        <button className="btn-secondary btn-sm" style={{padding:'0.25rem 0.6rem',fontSize:'0.75rem'}}>Edit</button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {tab === 'utr' && (
+          <div style={{maxWidth:'500px'}}>
+            <h3 style={{fontFamily:"'Orbitron',monospace",fontSize:'0.95rem',marginBottom:'1rem'}}>Manual UTR Verification</h3>
+            <div className="form-group">
+              <label>UTR / Transaction ID</label>
+              <input type="text" value={utrInput} onChange={e => setUtrInput(e.target.value)} placeholder="e.g. UTR8821234567"/>
+            </div>
+            <button className="btn-primary btn-sm" onClick={verifyUTR} style={{marginBottom:'1rem'}}>🔍 Verify</button>
+            {utrResult && (
+              <div style={{
+                padding:'0.9rem',borderRadius:'10px',fontSize:'0.85rem',
+                background:utrResult.startsWith('✅')?'rgba(16,185,129,0.1)':'rgba(239,68,68,0.1)',
+                border:`1px solid ${utrResult.startsWith('✅')?'rgba(16,185,129,0.3)':'rgba(239,68,68,0.3)'}`,
+                color:utrResult.startsWith('✅')?'#10b981':'#ef4444'
+              }}>{utrResult}</div>
+            )}
+            <div style={{marginTop:'2rem'}}>
+              <h3 style={{fontFamily:"'Orbitron',monospace",fontSize:'0.95rem',marginBottom:'1rem'}}>Pending Verifications</h3>
+              {mockUsers.filter(u=>u.status==='Pending').map(u => (
+                <div key={u.id} className="card" style={{marginBottom:'0.75rem',display:'flex',justifyContent:'space-between',alignItems:'center'}}>
+                  <div>
+                    <div style={{fontWeight:600,fontSize:'0.9rem'}}>{u.name}</div>
+                    <div style={{fontSize:'0.75rem',color:'var(--text-muted)',fontFamily:'monospace'}}>{u.utr}</div>
+                    <div style={{fontSize:'0.8rem',color:'var(--text-secondary)'}}>{u.plan} · {u.paid}</div>
+                  </div>
+                  <div style={{display:'flex',gap:'0.5rem'}}>
+                    <button className="btn-primary btn-sm" style={{padding:'0.3rem 0.7rem',fontSize:'0.75rem'}}>✅ Approve</button>
+                    <button className="btn-secondary btn-sm" style={{padding:'0.3rem 0.7rem',fontSize:'0.75rem'}}>❌</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {tab === 'settings' && (
+          <div style={{maxWidth:'500px'}}>
+            <h3 style={{fontFamily:"'Orbitron',monospace",fontSize:'0.95rem',marginBottom:'1.5rem'}}>Platform Settings</h3>
+            {[
+              {label:'Maintenance Mode', desc:'Temporarily disable user access'},
+              {label:'Auto UTR Verification', desc:'Verify payments automatically'},
+              {label:'New User Registrations', desc:'Allow new signups'},
+              {label:'Email Notifications', desc:'Send payment confirmation emails'},
+            ].map((s,i) => (
+              <div key={i} style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'1rem',background:'var(--bg-card)',border:'1px solid var(--border-subtle)',borderRadius:'10px',marginBottom:'0.75rem'}}>
+                <div>
+                  <div style={{fontWeight:600,fontSize:'0.9rem'}}>{s.label}</div>
+                  <div style={{fontSize:'0.75rem',color:'var(--text-muted)'}}>{s.desc}</div>
+                </div>
+                <ToggleBtn defaultOn={i!==0}/>
+              </div>
+            ))}
+            <div className="form-group" style={{marginTop:'1.5rem'}}>
+              <label>UPI Payment ID</label>
+              <input type="text" defaultValue="nexvora@paytm"/>
+            </div>
+            <div className="form-group">
+              <label>Gemini API Key</label>
+              <input type="password" defaultValue="••••••••••••••••"/>
+            </div>
+            <button className="btn-primary btn-sm">💾 Save Settings</button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function ToggleBtn({defaultOn}) {
+  const [on, setOn] = useState(defaultOn);
+  return <button className={`toggle${on?' on':''}`} onClick={() => setOn(!on)}/>;
+}
+
+// ─────────── CONTACT ───────────
+function Contact() {
+  const [form, setForm] = useState({name:'',email:'',subject:'',msg:''});
+  const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  async function send() {
+    if (!form.name||!form.email||!form.msg) return;
+    setLoading(true);
+    await new Promise(r => setTimeout(r, 1500));
+    setLoading(false);
+    setSent(true);
+  }
+
+  const update = k => e => setForm({...form, [k]:e.target.value});
+
+  return (
+    <main style={{paddingTop:'64px',position:'relative',zIndex:1}}>
+      <section className="section">
+        <div className="section-center">
+          <div className="section-tag">Contact</div>
+          <h1 className="section-title" style={{marginBottom:'0.5rem'}}>Get in <span className="neon-purple">Touch</span></h1>
+          <p className="section-sub" style={{marginBottom:'3rem'}}>We typically reply within 2 hours on business days.</p>
+          <div className="contact-grid">
+            <div className="contact-info">
+              <h3>Let's build something amazing</h3>
+              <p style={{color:'var(--text-secondary)',fontSize:'0.9rem',marginBottom:'2rem',lineHeight:1.7}}>
+                Whether you're a solo creator, a chai wala going digital, or a growing enterprise — NEXVORA AI is built for you.
+              </p>
+              {[
+                {icon:'📧', label:'Email', val:'support@nexvora.ai'},
+                {icon:'💬', label:'WhatsApp', val:'+91 98765 43210'},
+                {icon:'📍', label:'Location', val:'Delhi, India 🇮🇳'},
+                {icon:'⏰', label:'Support Hours', val:'Mon–Sat, 9AM–8PM IST'},
+              ].map((c,i) => (
+                <div key={i} className="contact-item">
+                  <div className="contact-icon">{c.icon}</div>
+                  <div>
+                    <div style={{fontSize:'0.75rem',color:'var(--text-muted)',textTransform:'uppercase',letterSpacing:'0.08em'}}>{c.label}</div>
+                    <div style={{color:'var(--text-primary)',fontWeight:500}}>{c.val}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div>
+              {sent ? (
+                <div style={{padding:'2rem',textAlign:'center',background:'rgba(16,185,129,0.08)',border:'1px solid rgba(16,185,129,0.3)',borderRadius:'16px'}}>
+                  <div style={{fontSize:'2rem',marginBottom:'1rem'}}>✅</div>
+                  <h3 style={{fontFamily:"'Orbitron',monospace",marginBottom:'0.5rem'}}>Message Sent!</h3>
+                  <p style={{color:'var(--text-secondary)',fontSize:'0.9rem'}}>We'll get back to you within 2 hours.</p>
+                </div>
+              ) : (
+                <div className="card card-glow">
+                  <div className="form-group">
+                    <label>Full Name</label>
+                    <input type="text" value={form.name} onChange={update('name')} placeholder="Amit Kumar"/>
+                  </div>
+                  <div className="form-group">
+                    <label>Email</label>
+                    <input type="email" value={form.email} onChange={update('email')} placeholder="amit@gmail.com"/>
+                  </div>
+                  <div className="form-group">
+                    <label>Subject</label>
+                    <select value={form.subject} onChange={update('subject')}>
+                      <option value="">Select topic</option>
+                      <option>General Inquiry</option>
+                      <option>Payment Issue</option>
+                      <option>Feature Request</option>
+                      <option>Partnership</option>
+                      <option>Technical Support</option>
+                    </select>
+                  </div>
+                  <div className="form-group">
+                    <label>Message</label>
+                    <textarea value={form.msg} onChange={update('msg')} rows={4} placeholder="Tell us how we can help..."/>
+                  </div>
+                  <button className="btn-primary" style={{width:'100%',justifyContent:'center'}} onClick={send} disabled={loading}>
+                    {loading ? '⏳ Sending...' : '📨 Send Message'}
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+// ─────────── FEATURES PAGE ───────────
+function Features({setPage}) {
+  return (
+    <main style={{paddingTop:'64px',position:'relative',zIndex:1}}>
+      <section className="section">
+        <div className="section-center">
+          <div className="section-tag">Features</div>
+          <h1 className="section-title">Powered by <span className="neon-purple">Gemini AI</span></h1>
+          <p className="section-sub" style={{marginBottom:'3rem'}}>Three core AI tools designed specifically for Indian creators and businesses.</p>
+          {[
+            {
+              icon:'🎬', tag:'Tool 1', title:'Viral Script Generator',
+              desc:'Create platform-optimized scripts for Instagram Reels, YouTube Shorts, WhatsApp Status & TikTok. Our AI analyzes 10M+ viral videos to craft hooks, story arcs, and CTAs that drive views, saves, and follows.',
+              points:['Platform-specific optimization (Reels, Shorts, TikTok)','Hook–Value–CTA structure','Bilingual Hindi + English output','Hashtag & caption suggestions'],
+              color:'rgba(168,85,247,0.1)',border:'rgba(168,85,247,0.25)'
+            },
+            {
+              icon:'🎨', tag:'Tool 2', title:'AI Poster Idea Generator',
+              desc:'Get professional poster concepts, color palettes, typography pairings, and layout ideas for festivals, product launches, and offers — without needing a designer.',
+              points:['Festival-ready designs (Diwali, Eid, Holi)','Color psychology recommendations','Size guides for all platforms','Regional language poster concepts'],
+              color:'rgba(59,130,246,0.1)',border:'rgba(59,130,246,0.25)'
+            },
+            {
+              icon:'📈', tag:'Tool 3', title:'Business Growth Ideas',
+              desc:'Get a personalized 90-day growth roadmap for your business. AI analyzes your industry, budget, and market to deliver actionable steps that actually work in India.',
+              points:['Hyper-local market strategies','Budget-wise action plans (₹0 to ₹50K)','WhatsApp & social media playbooks','Revenue projection estimates'],
+              color:'rgba(6,182,212,0.1)',border:'rgba(6,182,212,0.25)'
+            },
+          ].map((f,i) => (
+            <div key={i} style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'3rem',alignItems:'center',marginBottom:'4rem',direction:i%2===1?'rtl':'ltr'}}>
+              <div style={{direction:'ltr'}}>
+                <div className="section-tag">{f.tag}</div>
+                <h2 style={{fontFamily:"'Orbitron',monospace",fontSize:'1.5rem',fontWeight:700,margin:'0.5rem 0 1rem'}}>{f.icon} {f.title}</h2>
+                <p style={{color:'var(--text-secondary)',marginBottom:'1.5rem',lineHeight:1.7}}>{f.desc}</p>
+                <ul style={{listStyle:'none'}}>
+                  {f.points.map((p,j) => <li key={j} style={{display:'flex',gap:'0.5rem',marginBottom:'0.5rem',color:'var(--text-secondary)',fontSize:'0.9rem'}}><span style={{color:'var(--neon-purple)'}}>✦</span>{p}</li>)}
+                </ul>
+                <button className="btn-primary" style={{marginTop:'1.5rem'}} onClick={() => setPage('dashboard')}>Try it Free →</button>
+              </div>
+              <div style={{direction:'ltr',padding:'2rem',background:f.color,border:`1px solid ${f.border}`,borderRadius:'20px',textAlign:'center',fontSize:'4rem'}}>
+                {f.icon}
+                <div style={{fontFamily:"'Orbitron',monospace",fontSize:'0.8rem',color:'var(--text-muted)',marginTop:'1rem',letterSpacing:'0.1em'}}>AI POWERED</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
+
+// ─────────── APP ───────────
+function App() {
+  const [page, setPage] = useState('home');
+  const [toast, setToast] = useState('');
+
+  const showToast = (msg) => { setToast(msg); setTimeout(() => setToast(''), 3000); };
+
+  const pages = {
+    home: <Home setPage={setPage}/>,
+    features: <Features setPage={setPage}/>,
+    pricing: <Pricing setPage={setPage}/>,
+    login: <Login setPage={setPage}/>,
+    dashboard: <Dashboard/>,
+    admin: <Admin/>,
+    contact: <Contact/>,
+  };
+
+  return (
+    <>
+      {page !== 'dashboard' && page !== 'admin' && <Nav page={page} setPage={setPage}/>}
+      {page === 'dashboard' && (
+        <nav className="nav">
+          <div className="nav-logo" onClick={() => setPage('home')}>NEXVORA AI</div>
+          <div style={{display:'flex',gap:'0.5rem',alignItems:'center'}}>
+            <span style={{fontSize:'0.8rem',color:'var(--text-muted)'}}>Dashboard</span>
+            <button className="nav-cta" onClick={() => setPage('home')}>← Home</button>
+          </div>
+        </nav>
+      )}
+      {page === 'admin' && (
+        <nav className="nav">
+          <div className="nav-logo">NEXVORA AI</div>
+          <div style={{display:'flex',gap:'0.5rem',alignItems:'center'}}>
+            <span className="badge badge-purple">ADMIN</span>
+            <button className="nav-cta" onClick={() => setPage('home')}>← Home</button>
+          </div>
+        </nav>
+      )}
+      {pages[page] || pages.home}
+      {toast && <Toast msg={toast} onClose={() => setToast('')}/>}
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
